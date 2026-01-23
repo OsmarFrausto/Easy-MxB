@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Scaffold
@@ -33,9 +34,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.em
 import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.OSFInteractive.EasyMxb.ui.theme.EasyMxbTheme
+
 
 
 class SecondActivity : ComponentActivity() {
@@ -52,6 +56,8 @@ class SecondActivity : ComponentActivity() {
     }
 }
 
+var xPointSender= emptyArray<Float>()
+var yPointSender= emptyArray<Float>()
 
 
 @Composable
@@ -60,7 +66,7 @@ fun MainFunction(navController: NavController){
     var yPoint by remember { mutableStateOf("") }
     Scaffold(modifier = Modifier.fillMaxSize()) {innerPadding ->
         Column(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().padding(innerPadding),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -68,16 +74,25 @@ fun MainFunction(navController: NavController){
             Row(){
             Text("(", fontSize = 45.sp)
                 TextField(value=xPoint, onValueChange = {xPoint=it},
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     modifier = Modifier.
-                    size(width = 50.dp, height = 50.dp))
+                    size(width = 100.dp, height = 50.dp))
                 Text(" , " , fontSize = 45.sp)
                 TextField(value=yPoint, onValueChange = {yPoint=it},
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     modifier = Modifier.
-                    size(width = 50.dp, height = 50.dp))
+                    size(width = 100.dp, height = 50.dp))
                 Text(")", fontSize = 45.sp)
             }
         Row(){
-            Button(onClick = {/*TODO*/}) {
+            Button(onClick = {
+                xPointSender+=xPoint.toFloat()
+                yPointSender+=yPoint.toFloat()
+
+                xPoint=""
+                yPoint=""
+
+            }) {
                 Text("Save point")
             }
             Spacer(Modifier.width(20.dp))
@@ -90,6 +105,14 @@ fun MainFunction(navController: NavController){
     }
 }
 
+
+
+@Preview
+@Composable
+fun PreviewFunction(){
+    val novController = rememberNavController()
+    MainFunction(navController = novController)
+}
 
 
 
