@@ -1,5 +1,6 @@
 package screens
 
+import Navigation.AppScreens
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -88,7 +89,7 @@ fun MainFunction(navController: NavController){
             Button(onClick = {
                 xPointSender+=xPoint.toFloat()
                 yPointSender+=yPoint.toFloat()
-
+//TODO Arreglar array y quizas cambiar a list
                 xPoint=""
                 yPoint=""
 
@@ -96,7 +97,10 @@ fun MainFunction(navController: NavController){
                 Text("Save point")
             }
             Spacer(Modifier.width(20.dp))
-            Button(onClick = {/*TODO*/}) {
+            Button(onClick = {
+                navController.navigate(AppScreens.resultScreens.route + "/"+xPointSender+ "/"+yPointSender)
+
+            }) {
                 Text("That's all the points")
             }
         }
